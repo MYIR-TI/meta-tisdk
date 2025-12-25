@@ -1,4 +1,4 @@
-PR = "r19"
+PR = "r19.5"
 
 DESCRIPTION = "ti-apps-launcher service"
 HOMEPAGE = "https://github.com/TexasInstruments/ti-apps-launcher"
@@ -97,6 +97,9 @@ inherit systemd pkgconfig cmake
 SYSTEMD_PACKAGES = "${PN}"
 
 SYSTEMD_SERVICE:${PN} = "${APP_NAME}.service"
+
+# Disable auto-start of ti-apps-launcher service
+SYSTEMD_AUTO_ENABLE:${PN} = "disable"
 
 OECMAKE_CXX_FLAGS += "-D${APPS_DEFINES}=1"
 OECMAKE_CXX_FLAGS += "-DRT_BUILD=${RT_BUILD_VALUE}"

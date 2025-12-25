@@ -1,0 +1,18 @@
+[Unit]
+Description=emptty display manager
+After=systemd-user-sessions.service
+
+[Service]
+EnvironmentFile=/etc/emptty/conf
+Type=idle
+ExecStartPre=/bin/sleep 3
+ExecStart=/usr/bin/emptty -d
+Restart=always
+TTYPath=/dev/tty${TTY_NUMBER}
+TTYReset=yes
+KillMode=process
+IgnoreSIGPIPE=no
+SendSIGHUP=yes
+
+[Install]
+Alias=display-manager.service
